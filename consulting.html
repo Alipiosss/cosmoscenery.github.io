@@ -180,6 +180,17 @@
   .modal-box a { color: var(--accent); }
   .modal-box hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 
+
+  /* Ajustes para telemóvel */
+  @media (max-width: 900px) {
+    .footer-links { flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+    .footer-copy { white-space: normal; overflow-wrap: anywhere; }
+    .stat-item { min-width: 0; padding-left: 1rem; padding-right: 1rem; }
+    .stat-item, .process-step { overflow-wrap: anywhere; }
+  }
+  @media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body>
