@@ -1765,6 +1765,14 @@
       });
     }
   });
+
+  // Abre a política de privacidade quando o endereço termina em #privacidade ou #privacy
+  // (permite apontar para ela a partir de formulários e outras páginas).
+  function openPrivacyFromHash() {
+    if (location.hash === '#privacidade' || location.hash === '#privacy') openModal('modal-privacy');
+  }
+  window.addEventListener('load', openPrivacyFromHash);
+  window.addEventListener('hashchange', openPrivacyFromHash);
 </script>
 </body>
 </html>
