@@ -278,6 +278,13 @@
   }
 
   /* Services preview */
+  .ia-banner { display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; margin:0 4rem; padding:1.25rem 2rem; background:rgba(200,240,60,0.06); border:1px solid rgba(200,240,60,0.35); border-left:3px solid var(--accent); text-decoration:none; color:var(--white); transition:background 0.2s; }
+  .ia-banner:hover { background:rgba(200,240,60,0.12); }
+  .ia-banner-tag { font-family:var(--mono); font-size:0.65rem; letter-spacing:0.15em; background:var(--accent); color:var(--black); padding:0.25rem 0.6rem; font-weight:600; }
+  .ia-banner-text { flex:1; min-width:220px; font-size:0.95rem; color:rgba(245,244,240,0.8); }
+  .ia-banner-text strong { color:var(--white); }
+  .ia-banner-cta { font-family:var(--mono); font-size:0.7rem; letter-spacing:0.1em; color:var(--accent); }
+  @media (max-width: 900px) { .ia-banner { margin:0 1.5rem; padding:1.25rem; } }
   .services-preview {
     padding: 6rem 4rem;
     background: var(--mid);
@@ -1061,6 +1068,17 @@
     border-top: 1px solid var(--border);
     margin: 1.5rem 0;
   }
+
+  /* Ajustes para telemóvel */
+  @media (max-width: 900px) {
+    .footer-links { flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+    .footer-copy { white-space: normal; overflow-wrap: anywhere; }
+    .stat-item { min-width: 0; padding-left: 1rem; padding-right: 1rem; }
+    .stat-item, .process-step { overflow-wrap: anywhere; }
+  }
+  @media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body>
@@ -1122,6 +1140,12 @@
       <div class="stat-label">Days to operational clarity</div>
     </div>
   </div>
+
+  <a href="ia-segura.html" class="ia-banner">
+    <span class="ia-banner-tag">NEW</span>
+    <span class="ia-banner-text"><strong>Safe AI Kick-off</strong> — your team using AI safely in one week. From €490.</span>
+    <span class="ia-banner-cta">LEARN MORE →</span>
+  </a>
 
   <div class="services-preview">
     <div class="section-tag">// What we do</div>
@@ -1215,7 +1239,7 @@
   <div class="services-header">
     <div class="section-tag">// Services</div>
     <h1>What we <em>actually</em> deliver.</h1>
-    <p>Two core offerings, designed for different entry points — but built on the same principle: operational clarity that translates directly into better decisions and better results.</p>
+    <p>Three offerings, designed for different entry points — but built on the same principle: operational clarity that translates directly into better decisions and better results.</p>
   </div>
 
   <!-- Offering 1 -->
@@ -1265,6 +1289,31 @@
         <li>ESG data architecture and reporting layer design</li>
         <li>Client-facing workshops on data literacy and BI adoption</li>
         <li>Post-implementation operational review and optimisation</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Offering 3 -->
+  <div class="offering">
+    <div class="offering-intro">
+      <div>
+        <div class="offering-tag">03 / Safe AI</div>
+        <h2>Safe AI Kick-off</h2>
+        <p>For SMEs whose teams already use ChatGPT, Claude, Copilot or Gemini with no rules in place. In one week, accounts are configured, the rules on what data can go into AI tools are written down, and GDPR documents are updated.</p>
+        <p style="margin-top:1rem; color: rgba(245,244,240,0.4); font-size:0.88rem; line-height:1.7;">3.5 hours of sessions with your team, plus document preparation. The templates should be reviewed by a lawyer; if needed, we refer you to Andersen Ibérica, our partner.</p>
+        <div style="margin-top:1.25rem;"><a href="ia-segura.html" style="font-family:var(--mono); font-size:0.7rem; color:var(--accent); letter-spacing:0.1em; text-decoration:none;">SEE THE SAFE AI KICK-OFF →</a></div>
+      </div>
+      <div class="offering-price">FIXED PRICE · €490 (UP TO 10 PEOPLE) · €890 (11 TO 50) · + VAT</div>
+    </div>
+    <div class="offering-details">
+      <h4>What's included</h4>
+      <ul class="deliverable-list">
+        <li>Map of the AI tools and accounts your team uses</li>
+        <li>Secure setup: model training off, two-step authentication, the right plan</li>
+        <li>One-page AI usage rules: green, amber and red</li>
+        <li>Privacy policy text: processors, AI and international transfers</li>
+        <li>Data processing addendum template (GDPR Art. 28)</li>
+        <li>1-hour team session, counting towards AI literacy under the EU AI Act</li>
       </ul>
     </div>
   </div>

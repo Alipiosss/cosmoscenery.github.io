@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe AI Kick-off — Cosmoscenery Analytics</title>
+<meta name="description" content="In one week, your SME uses AI with secure accounts, clear rules and updated GDPR documents. Fixed price.">
+<link rel="alternate" hreflang="en" href="ia-segura.html">
+<link rel="alternate" hreflang="pt-PT" href="pt/ia-segura.html">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0B;
+    --white: #F5F4F0;
+    --accent: #C8F03C;
+    --accent2: #3CF0C8;
+    --mid: #1A1A1E;
+    --muted: #6B6B72;
+    --border: rgba(255,255,255,0.08);
+    --serif: 'DM Serif Display', serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(10,10,11,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; text-decoration: none; }
+  .nav-cta { background: var(--accent); color: var(--black); padding: 0.5rem 1.25rem; border-radius: 2px; font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--accent2); }
+
+  .btn-primary { background: var(--accent); color: var(--black); padding: 0.9rem 2rem; border: none; border-radius: 2px; font-family: var(--sans); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-secondary { background: transparent; color: var(--white); padding: 0.9rem 2rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 2px; font-family: var(--sans); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .section-tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    padding: 8rem 4rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-tag { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--accent2); text-transform: uppercase; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-h1 { font-family: var(--serif); font-size: clamp(3rem, 4.5vw, 5rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero-h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 1.1rem; color: rgba(245,244,240,0.65); max-width: 480px; line-height: 1.75; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+
+  .hero-right {
+    background: var(--mid);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem;
+    gap: 1px;
+  }
+
+  .urgency-item {
+    background: var(--black);
+    padding: 2rem;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .urgency-item:hover { border-left-color: var(--accent); }
+  .urgency-year { font-family: var(--mono); font-size: 0.65rem; color: var(--accent2); letter-spacing: 0.15em; margin-bottom: 0.5rem; }
+  .urgency-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .urgency-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+  /* WHY NOW */
+  .why-now { padding: 6rem 4rem; background: var(--mid); }
+  .why-now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .why-now-left h2 { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.15; margin-bottom: 1.5rem; }
+  .why-now-left h2 em { font-style: italic; color: var(--accent); }
+  .why-now-left p { color: rgba(245,244,240,0.6); font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; }
+  .why-now-stats { display: flex; flex-direction: column; gap: 1px; }
+  .why-stat { background: var(--black); padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start; }
+  .why-stat-num { font-family: var(--serif); font-size: 2.5rem; color: var(--accent); line-height: 1; flex-shrink: 0; }
+  .why-stat-text { font-size: 0.85rem; color: rgba(245,244,240,0.6); line-height: 1.6; padding-top: 0.25rem; }
+
+  /* PILLARS */
+  .pillars-section { padding: 6rem 4rem; }
+  .pillars-header { max-width: 700px; margin-bottom: 4rem; }
+  .pillars-header h2 { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; margin-bottom: 1.5rem; }
+  .pillars-header h2 em { font-style: italic; color: var(--accent); }
+  .pillars-header p { color: rgba(245,244,240,0.6); font-size: 1rem; line-height: 1.75; }
+
+  .esg-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+  .esg-pillar { padding: 3rem; transition: background 0.3s; }
+  .esg-pillar:nth-child(1) { background: rgba(200,240,60,0.05); }
+  .esg-pillar:nth-child(2) { background: rgba(60,240,200,0.05); }
+  .esg-pillar:nth-child(3) { background: rgba(200,240,60,0.03); }
+  .esg-pillar:hover { background: var(--mid); }
+  .esg-pillar-letter { font-family: var(--serif); font-size: 5rem; line-height: 1; color: var(--accent); opacity: 0.2; margin-bottom: 1rem; }
+  .esg-pillar h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 1rem; }
+  .esg-pillar-items { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .esg-pillar-items li { font-size: 0.85rem; color: rgba(245,244,240,0.6); display: flex; gap: 0.75rem; align-items: flex-start; }
+  .esg-pillar-items li::before { content: '→'; color: var(--accent); font-family: var(--mono); flex-shrink: 0; }
+
+  /* WHAT WE DELIVER */
+  .deliverables { padding: 6rem 4rem; background: var(--mid); }
+  .deliverables-header { max-width: 700px; margin-bottom: 4rem; }
+  .deliverables-header h2 { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; margin-bottom: 1.5rem; }
+  .deliverables-header h2 em { font-style: italic; color: var(--accent); }
+
+  .deliverables-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); }
+  .deliverable-card { background: var(--mid); padding: 3rem; }
+  .deliverable-num { font-family: var(--mono); font-size: 0.65rem; color: var(--accent2); letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .deliverable-card h3 { font-family: var(--serif); font-size: 1.35rem; margin-bottom: 1rem; }
+  .deliverable-card p { color: rgba(245,244,240,0.55); font-size: 0.88rem; line-height: 1.75; }
+
+  /* WHO IS IT FOR */
+  .who { padding: 6rem 4rem; }
+  .who-header { max-width: 700px; margin-bottom: 4rem; }
+  .who-header h2 { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; margin-bottom: 1.5rem; }
+  .who-header h2 em { font-style: italic; color: var(--accent); }
+
+  .who-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+  .who-card { background: var(--black); padding: 2.5rem; }
+  .who-card-icon { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .who-card h4 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.75rem; }
+  .who-card p { font-size: 0.85rem; color: rgba(245,244,240,0.55); line-height: 1.65; }
+
+  /* PROCESS */
+  .process { padding: 6rem 4rem; background: var(--mid); }
+  .process-header { max-width: 700px; margin-bottom: 4rem; }
+  .process-header h2 { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; margin-bottom: 1.5rem; }
+  .process-header h2 em { font-style: italic; color: var(--accent); }
+
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
+  .process-step { background: var(--mid); padding: 2.5rem; }
+  .step-num { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .process-step h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .process-step p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* CTA */
+  .cta { padding: 8rem 4rem; text-align: center; position: relative; overflow: hidden; }
+  .cta::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(60,240,200,0.05) 0%, transparent 70%); pointer-events: none; }
+  .cta h2 { font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.1; margin-bottom: 1.5rem; position: relative; }
+  .cta h2 em { font-style: italic; color: var(--accent); }
+  .cta p { color: rgba(245,244,240,0.6); font-size: 1.1rem; line-height: 1.75; max-width: 600px; margin: 0 auto 3rem; position: relative; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  /* FOOTER */
+  footer { background: var(--mid); padding: 3rem 4rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; text-decoration: none; }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .hero-right { padding: 2rem 1.5rem; }
+    .why-now, .pillars-section, .deliverables, .who, .process, .cta { padding: 4rem 1.5rem; }
+    .why-now-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .esg-pillars, .who-cards { grid-template-columns: 1fr; }
+    .deliverables-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(245,244,240,0.65); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  @media (max-width: 900px) { .nav-links { display: none; } }
+
+  /* ── MODALS ── */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; overflow-y: auto; padding: 2rem 1rem; }
+  .modal-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+  .modal-box { background: var(--mid); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 2px; max-width: 760px; width: 100%; padding: 3rem; position: relative; margin: auto; }
+  .modal-close { position: absolute; top: 1.25rem; right: 1.5rem; background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
+  .modal-close:hover { color: var(--white); }
+  .modal-box h2 { font-family: var(--serif); font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--white); }
+  .modal-effective { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 2rem; }
+  .modal-box h3 { font-size: 0.85rem; font-weight: 600; color: var(--white); margin: 1.75rem 0 0.5rem; letter-spacing: 0.03em; }
+  .modal-box p, .modal-box li { font-size: 0.875rem; color: rgba(245,244,240,0.6); line-height: 1.8; margin-bottom: 0.5rem; }
+  .modal-box ul { padding-left: 1.25rem; margin-bottom: 0.5rem; }
+  .modal-box a { color: var(--accent); }
+  .modal-box hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+
+  /* Ajustes para telemóvel */
+  @media (max-width: 900px) {
+    .footer-links { flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+    .footer-copy { white-space: normal; overflow-wrap: anywhere; }
+    .stat-item { min-width: 0; padding-left: 1rem; padding-right: 1rem; }
+    .stat-item, .process-step { overflow-wrap: anywhere; }
+  }
+  @media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr !important; }
+  }
+  .price-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); max-width: 900px; }
+  .price-card { background: var(--black); padding: 3rem; }
+  .price-label { font-family: var(--mono); font-size: 0.65rem; color: var(--accent2); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .price-value { font-family: var(--serif); font-size: 3.5rem; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
+  .price-note { font-size: 0.85rem; color: var(--muted); }
+  .legal-box { max-width: 900px; border-left: 3px solid var(--accent2); background: var(--black); padding: 2.5rem; margin-top: 3rem; }
+  .legal-box h3 { font-family: var(--serif); font-size: 1.35rem; margin-bottom: 1rem; }
+  .legal-box p { color: rgba(245,244,240,0.6); font-size: 0.9rem; line-height: 1.8; margin-bottom: 0.75rem; }
+  .light { margin-top: 1rem; display:flex; flex-direction:column; gap:0.4rem; }
+  .light span { font-size: 0.82rem; color: rgba(245,244,240,0.6); }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:0.5rem; vertical-align:middle; }
+  @media (max-width: 900px) { .footer-links { flex-wrap: wrap; gap: 0.75rem 1.25rem; } .price-cards { grid-template-columns: 1fr; } .process-steps.three { grid-template-columns: 1fr !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="http://cosmoscenery.com" class="nav-logo">Cosmoscenery Analytics</a>
+  <ul class="nav-links">
+    <li><a href="http://cosmoscenery.com">Home</a></li>
+    <li><a href="http://cosmoscenery.com/#about">About</a></li>
+    <li><a href="http://cosmoscenery.com/#services">Services</a></li>
+    <li><a href="http://cosmoscenery.com/#work">Live Work</a></li>
+    <li><a href="http://cosmoscenery.com/#cases">Case Studies</a></li>
+    <li><a href="http://cosmoscenery.com/#insights">Insights</a></li>
+    <li><a href="pt/ia-segura.html" class="nav-cta" style="background:transparent; border:1px solid rgba(255,255,255,0.2); color:var(--white); font-weight:500;">PT</a></li>
+    <li><a href="mailto:suzanab@cosmoscenery.com" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">// Safe AI Kick-off</div>
+    <h1 class="hero-h1">Your team already uses AI.<br><em>With what data?</em></h1>
+    <p class="hero-sub">In one week, Cosmoscenery Analytics puts your company's use of AI in order: accounts configured, clear rules on what data can go into AI tools, and GDPR documents updated. Fixed price.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/351937364795?text=Hello%20Suzana%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Safe%20AI%20Kick-off." class="btn-primary" target="_blank" rel="noopener">Free 20-min call →</a>
+      <a href="http://cosmoscenery.com" class="btn-secondary">Back to main site</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="urgency-item">
+      <div class="urgency-year">SIGN 01</div>
+      <div class="urgency-title">Your team uses personal or free accounts</div>
+      <div class="urgency-desc">ChatGPT, Claude, Copilot or Gemini used for work, with no company account and no rules in place.</div>
+    </div>
+    <div class="urgency-item">
+      <div class="urgency-year">SIGN 02</div>
+      <div class="urgency-title">Invoices, contracts or CVs have gone into an AI tool</div>
+      <div class="urgency-desc">And nobody knows whether the tool uses that data for training or where it is stored.</div>
+    </div>
+    <div class="urgency-item">
+      <div class="urgency-year">SIGN 03</div>
+      <div class="urgency-title">Your privacy policy says nothing about AI</div>
+      <div class="urgency-desc">Nor about processors or international transfers, which the GDPR requires it to cover.</div>
+    </div>
+    <div class="urgency-item">
+      <div class="urgency-year">SIGN 04</div>
+      <div class="urgency-title">A client has asked how you protect their data</div>
+      <div class="urgency-desc">And the answer isn't written down anywhere yet.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="deliverables">
+  <div class="deliverables-header">
+    <div class="section-tag">What's included</div>
+    <h2>Six deliverables, <em>ready to use</em></h2>
+  </div>
+  <div class="deliverables-grid">
+    <div class="deliverable-card">
+      <div class="deliverable-num">01</div>
+      <h3>AI tools map</h3>
+      <p>Which AI tools and accounts your team uses, who uses them and what for, with the account type, model-training settings and whether a data processing agreement is in place.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-num">02</div>
+      <h3>Secure setup</h3>
+      <p>Model training switched off, two-step authentication on, and a recommendation of the right plan for each tool.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-num">03</div>
+      <h3>AI usage rules, on one page</h3>
+      <p>What's allowed, what needs care and what must never go into an AI tool.</p>
+      <div class="light">
+        <span><i class="dot" style="background:#C8F03C"></i>Green: public information and texts without names</span>
+        <span><i class="dot" style="background:#F0C83C"></i>Amber: invoices and contracts, business accounts only</span>
+        <span><i class="dot" style="background:#F05A3C"></i>Red: health data, ID numbers and passwords</span>
+      </div>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-num">04</div>
+      <h3>Privacy policy text</h3>
+      <p>Sections on processors, AI tools and international transfers, ready to publish on your website.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-num">05</div>
+      <h3>Data processing addendum (GDPR Art. 28)</h3>
+      <p>For companies that handle their clients' data, ready to attach to proposals and contracts.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-num">06</div>
+      <h3>Team session (1 hour)</h3>
+      <p>How to use AI day to day without exposing company, client or employee data. Counts towards the AI literacy obligation of the EU AI Act.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process" style="background:var(--black)">
+  <div class="process-header">
+    <div class="section-tag">How it works</div>
+    <h2>All in <em>one week</em></h2>
+    <p style="color:rgba(245,244,240,0.6); margin-top:1rem; line-height:1.75;">3.5 hours of sessions with your team (4.5 to 5 hours for companies of 11 to 50 people), plus document preparation by Cosmoscenery Analytics.</p>
+  </div>
+  <div class="process-steps three" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="process-step" style="background:var(--black)">
+      <div class="step-num">SESSION 1 · 1H30</div>
+      <h4>Review</h4>
+      <p>With management, we review the tools and accounts in use and set up the security settings together. Online or in person.</p>
+    </div>
+    <div class="process-step" style="background:var(--black)">
+      <div class="step-num">BETWEEN SESSIONS</div>
+      <h4>Survey and preparation</h4>
+      <p>A 5-minute survey for your team. Cosmoscenery Analytics prepares the usage rules and the GDPR texts.</p>
+    </div>
+    <div class="process-step" style="background:var(--black)">
+      <div class="step-num">SESSION 2 · 2H</div>
+      <h4>Handover</h4>
+      <p>Presentation of the rules and documents, and a hands-on session with your team. You leave with everything ready to approve.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="who" style="background:var(--mid)">
+  <div class="who-header">
+    <div class="section-tag">Investment</div>
+    <h2>Fixed price, <em>no surprises</em></h2>
+  </div>
+  <div class="price-cards">
+    <div class="price-card">
+      <div class="price-label">Micro business · up to 10 people</div>
+      <div class="price-value">€490</div>
+      <div class="price-note">+ VAT · 50% on signing, 50% on delivery</div>
+    </div>
+    <div class="price-card">
+      <div class="price-label">Small business · 11 to 50 people</div>
+      <div class="price-value">€890</div>
+      <div class="price-note">+ VAT · 50% on signing, 50% on delivery</div>
+    </div>
+  </div>
+  <div class="legal-box">
+    <h3>What about the legal side?</h3>
+    <p>The Safe AI Kick-off is a practical service focused on organisation and good practice. The documents delivered are templates and do not replace legal advice: they should always be reviewed by a lawyer before being approved or published.</p>
+    <p>If your company doesn't have a lawyer, we can refer you to Andersen Ibérica, a partner of Cosmoscenery Analytics. Cases that need deeper legal analysis, such as AI in recruitment, health data or sectors covered by NIS2, follow the same route.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="section-tag">Next step</div>
+  <h2>Twenty minutes to find<br><em>where the risk is.</em></h2>
+  <p>A free call to understand how your team uses AI today and whether the Safe AI Kick-off is the right step.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/351937364795?text=Hello%20Suzana%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Safe%20AI%20Kick-off." class="btn-primary" target="_blank" rel="noopener">WhatsApp +351 937 364 795 →</a>
+    <a href="mailto:suzanab@cosmoscenery.com?subject=Safe%20AI%20Kick-off" class="btn-secondary">suzanab@cosmoscenery.com</a>
+  </div>
+</section>
+
+<footer>
+  <a href="http://cosmoscenery.com" class="footer-logo">Cosmoscenery Analytics</a>
+  <ul class="footer-links">
+    <li><a href="http://cosmoscenery.com">Home</a></li>
+    <li><a href="http://cosmoscenery.com/#about">About</a></li>
+    <li><a href="http://cosmoscenery.com/#services">Services</a></li>
+    <li><a href="http://cosmoscenery.com/#cases">Case Studies</a></li>
+    <li><a href="http://cosmoscenery.com/#contact">Contact</a></li>
+    <li><a href="#" onclick="openModal('modal-privacy')">Privacy Policy</a></li>
+    <li><a href="#" onclick="openModal('modal-terms')">Terms &amp; Conditions</a></li>
+    <li><a href="pt/ia-segura.html">PT</a></li>
+  </ul>
+  <div style="display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
+    <a href="https://www.linkedin.com/company/cosmoscenery-analytics" target="_blank" aria-label="Cosmoscenery Analytics on LinkedIn" style="display:flex; align-items:center; gap:0.5rem; text-decoration:none; color:var(--muted); font-family:var(--mono); font-size:0.65rem; letter-spacing:0.1em; transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LINKEDIN
+    </a>
+    <div class="footer-copy">© 2026 COSMOSCENERY ANALYTICS · PORTO, PORTUGAL · NIPC 510721613</div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════ MODAL: PRIVACY POLICY ═══════════════ -->
+<div id="modal-privacy" class="modal-overlay" onclick="closeModalOutside(event, 'modal-privacy')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-privacy')" aria-label="Close">✕</button>
+    <h2>Privacy Policy</h2>
+    <div class="modal-effective">Effective Date: 4 December 2026 (previous version: 27 June 2026)</div>
+
+    <p>At <strong>Cosmoscenery Analytics</strong> (Cosmoscenery Analytics, Unipessoal Lda · NIPC 510721613 · Porto, Portugal), we are committed to protecting your privacy and complying with the General Data Protection Regulation (GDPR – Regulation EU 2016/679) and applicable Portuguese data protection law.</p>
+
+    <h3>1. Who We Are</h3>
+    <p>The data controller responsible for your personal data is Cosmoscenery Analytics, Unipessoal Lda, registered in Portugal (NIPC 510721613), with registered address in Porto, Portugal. You can contact us at <a href="mailto:suzanab@cosmoscenery.com">suzanab@cosmoscenery.com</a>.</p>
+
+    <h3>2. What Data We Collect</h3>
+    <p>We only collect personal data you voluntarily provide, or that we need to run our business:</p>
+    <ul>
+      <li><strong>Contact form:</strong> name, company, email address, and message content when you submit an enquiry via our website.</li>
+      <li><strong>Newsletter subscription:</strong> email address when you choose to subscribe to our updates.</li>
+      <li><strong>Direct communications:</strong> any information you share when contacting us by email.</li>
+      <li><strong>Clients and suppliers:</strong> contact and billing details (such as name, tax number, address, email, and telephone) of individuals and company representatives, including the data contained in quotes, contracts, and invoices.</li>
+    </ul>
+    <p>We do not use cookies, tracking technologies, or analytics tools on this website. Our hosting provider may record technical data (such as IP address) in server logs for security and service operation.</p>
+
+    <h3>3. Legal Basis and Purpose</h3>
+    <p>We process your data based on:</p>
+    <ul>
+      <li><strong>Your consent</strong> (Article 6(1)(a) GDPR) — for newsletter subscriptions and when you submit the contact form.</li>
+      <li><strong>Performance of a contract</strong> (Article 6(1)(b) GDPR) — to prepare proposals and deliver services to clients, and to manage relationships with suppliers.</li>
+      <li><strong>Legal obligation</strong> (Article 6(1)(c) GDPR) — to meet our tax, accounting, and invoicing obligations.</li>
+      <li><strong>Legitimate interest</strong> (Article 6(1)(f) GDPR) — to respond to your enquiries and manage business communications.</li>
+    </ul>
+    <p>We use your data only for these purposes. We do not sell personal data.</p>
+
+    <h3>4. Service Providers (Processors)</h3>
+    <p>We use trusted technology providers who process personal data solely on our behalf and under our instructions, bound by data processing agreements under Article 28 GDPR. These include providers of:</p>
+    <ul>
+      <li>website hosting and domain management;</li>
+      <li>email and cloud productivity tools;</li>
+      <li>artificial intelligence tools, used to support the analysis and processing of documents (for example, reading invoices or drafting reports).</li>
+    </ul>
+    <p>These providers may not use your data for their own purposes, including training AI models. We may also disclose data to public authorities (such as the tax authority) when required by law. A list of our current providers is available on request.</p>
+
+    <h3>5. International Transfers</h3>
+    <p>Some of our providers may process data outside the European Economic Area, namely in the United States. In such cases, transfers are protected by the European Commission's Standard Contractual Clauses or another safeguard provided for in Chapter V of the GDPR.</p>
+
+    <h3>6. Data Retention</h3>
+    <p>We retain contact form enquiries for up to 2 years, or until you request deletion. Newsletter subscriber data is retained until you unsubscribe. Accounting and invoicing records are kept for the period required by Portuguese law (currently 10 years). Client and supplier data is otherwise kept for the duration of the relationship. We do not retain data longer than necessary.</p>
+
+    <h3>7. Your Rights</h3>
+    <p>Under GDPR, you have the right to: access your personal data · correct inaccurate data · request deletion ("right to be forgotten") · restrict or object to processing · data portability · withdraw consent at any time · lodge a complaint with the CNPD (Comissão Nacional de Proteção de Dados — <a href="https://www.cnpd.pt" target="_blank">cnpd.pt</a>).</p>
+    <p>To exercise any of these rights, contact us at <a href="mailto:suzanab@cosmoscenery.com">suzanab@cosmoscenery.com</a>. We will respond within 30 days.</p>
+
+    <h3>8. Data Security</h3>
+    <p>We take appropriate technical and organisational measures to protect your personal data against unauthorised access, loss, or disclosure, including two-step authentication on our accounts and access limited to what each task requires.</p>
+
+    <h3>9. Newsletter Unsubscribe</h3>
+    <p>You may unsubscribe from our newsletter at any time by clicking the "Unsubscribe" link in any email or by contacting us directly at <a href="mailto:suzanab@cosmoscenery.com">suzanab@cosmoscenery.com</a>. Your data will be permanently removed upon request.</p>
+
+    <h3>10. Updates to This Policy</h3>
+    <p>We may update this Privacy Policy periodically. The current version will always be available on this page with the effective date shown above.</p>
+
+    <hr>
+    <p style="font-size:0.78rem;">Questions? Contact us at <a href="mailto:suzanab@cosmoscenery.com">suzanab@cosmoscenery.com</a></p>
+  </div>
+</div>
+
+<!-- ═══════════════ MODAL: TERMS & CONDITIONS ═══════════════ -->
+<div id="modal-terms" class="modal-overlay" onclick="closeModalOutside(event,'modal-terms')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-terms')" aria-label="Close">✕</button>
+    <h2>Terms &amp; Conditions</h2>
+    <div class="modal-effective">Effective Date: 27 June 2026</div>
+    <p>Welcome to <strong>Cosmoscenery Analytics</strong>. These Terms govern your use of our website and services. By accessing our website, you agree to these Terms.</p>
+    <h3>1. Acceptance of Terms</h3>
+    <p>By using cosmoscenery.com, you agree to these Terms in full. If you do not agree, please do not use the site.</p>
+    <h3>2. About Us</h3>
+    <p>Cosmoscenery Analytics, Unipessoal Lda · NIPC 510721613 · Porto, Portugal. Contact: <a href="mailto:suzanab@cosmoscenery.com">suzanab@cosmoscenery.com</a>.</p>
+    <h3>3. Use of Website</h3>
+    <p>You agree to use this website only for lawful purposes. Prohibited activities include: violating applicable laws · attempting unauthorised access · using bots to extract data · transmitting malicious code. We reserve the right to restrict access without notice if these Terms are violated.</p>
+    <h3>4. Newsletter Subscription</h3>
+    <p>By subscribing, you agree to receive email updates. You may unsubscribe at any time via the link in any email or by contacting us directly.</p>
+    <h3>5. Intellectual Property</h3>
+    <p>All content on this website — text, images, logos, dashboards, and other materials — is the property of Cosmoscenery Analytics, Unipessoal Lda and protected by copyright and trademark laws. You may not reproduce or distribute any content without prior written permission.</p>
+    <h3>6. External Links</h3>
+    <p>Our website may link to third-party sites (Tableau Public, LinkedIn, etc.). We are not responsible for their content or policies.</p>
+    <h3>7. Limitation of Liability</h3>
+    <p>We strive to provide accurate information but make no guarantees about completeness or reliability. Your use of the website is at your own risk. We are not liable for any direct, indirect, or consequential damages resulting from use of the website.</p>
+    <h3>8. Privacy</h3>
+    <p>Please refer to our <a href="#" onclick="closeModal('modal-terms'); openModal('modal-privacy')">Privacy Policy</a> for details on how we handle your personal data in compliance with GDPR.</p>
+    <h3>9. Changes to Terms</h3>
+    <p>We reserve the right to update these Terms at any time. Continued use of the website constitutes acceptance of the updated Terms.</p>
+    <h3>10. Governing Law</h3>
+    <p>These Terms are governed by the laws of Portugal. Any disputes shall be subject to the exclusive jurisdiction of the courts of Porto, Portugal.</p>
+    <hr>
+    <p style="font-size:0.78rem;">Questions? <a href="mailto:suzanab@cosmoscenery.com">suzanab@cosmoscenery.com</a></p>
+  </div>
+</div>
+
+<script>
+  function openModal(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; }
+  function closeModalOutside(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.active').forEach(m => { m.classList.remove('active'); document.body.style.overflow = ''; });
+  });
+</script>
+</body>
+</html>
